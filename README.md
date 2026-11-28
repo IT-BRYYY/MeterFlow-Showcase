@@ -108,3 +108,34 @@ This repository documents MeterFlow’s billing workflows, architecture, and loc
 ## Project status
 
 MeterFlow runs locally as a portfolio project with fictional businesses and customers. The implementation includes a single-host deployment configuration and a recovery guide. Payments in the demo are simulated. The core uses in-memory sessions, so users sign in again after a restart.
+
+### Source Code Availability
+
+The complete MeterFlow application is maintained in a separate GitHub repository. The source includes the Spring Boot billing API, React workspace and customer portal, PostgreSQL schema and Flyway migrations, and the RabbitMQ notification service. It also includes the local payment simulator, automated test suites, Docker Compose configuration, and GitHub Actions workflows.
+
+**Source-code review or a technical walkthrough can be arranged upon request.**
+
+---
+
+## 🎯 Project Purpose
+
+MeterFlow is a personal portfolio project focused on Java backend engineering. I built it to explore how a software business can meter usage, generate an invoice, and explain a charge when the underlying reports arrive late or are submitted more than once.
+
+The project gave me a way to practice:
+
+1. Designing Spring Boot REST APIs for both browser users and machine integrations.
+2. Enforcing workspace membership, staff roles, and customer ownership in a multi-tenant application.
+3. Using PostgreSQL transactions and constraints to coordinate usage ingestion and invoice issuance.
+4. Making usage submissions safe to retry and keeping issued charges traceable to their original records.
+5. Processing invoice and payment notifications asynchronously through a transactional outbox and RabbitMQ.
+6. Verifying billing workflows with PostgreSQL integration tests and Playwright browser tests.
+
+---
+
+## 👨‍💻 Developer
+
+**Bryan — Aspiring Java Backend Developer**
+
+**GitHub** [@IT-BRYYY](https://github.com/IT-BRYYY)
+
+**Primary technologies** Java · Spring Boot · Spring Security · PostgreSQL · React · REST APIs
