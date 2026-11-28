@@ -6,6 +6,16 @@ MeterFlow tracks subscriptions, accepts usage from a business’s software, and 
 
 **Portfolio project** · Java 21 · Spring Boot · PostgreSQL · React · TypeScript
 
+## Demo Video
+
+**Video walkthrough coming soon.**
+
+Follow a usage event from Harborline Messaging’s ledger to a ₱699 invoice, then see how MeterFlow handles notifications reported after the invoice closes.
+
+<!-- When the video is ready, replace the coming-soon line with this link and delete this comment.
+[Watch the MeterFlow walkthrough on YouTube](YOUTUBE_VIDEO_URL)
+-->
+
 ![MeterFlow billing workspace overview](screenshots/billing-overview.png)
 
 ## The billing problem
