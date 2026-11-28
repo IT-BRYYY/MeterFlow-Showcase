@@ -8,6 +8,10 @@ MeterFlow tracks subscriptions, accepts usage from a business’s software, and 
 
 ![MeterFlow billing workspace overview](screenshots/billing-overview.png)
 
+## The billing problem
+
+A messaging provider can report the same usage event twice after a timeout or send a delivery report after the month has closed. The billing team still needs to explain the amount on the issued invoice and account for any later correction. MeterFlow keeps accepted events, issued invoice lines, and approved adjustments available for that review.
+
 ## A customer asks why their bill is ₱699
 
 Amara Valdez Studio subscribes to Harborline Messaging. Its plan costs **₱499 per month** and includes **1,000 notifications**. By the time the billing period closes, Harborline has reported 1,200 notifications.
@@ -20,7 +24,15 @@ Amara Valdez Studio subscribes to Harborline Messaging. Its plan costs **₱499 
 
 Now suppose a delivery report arrives after the invoice has been issued. It contains another 50 notifications from the same period. In MeterFlow, a billing specialist can open the original invoice, find the late event, and review the additional ₱50. An owner can approve it with a reason. On the next invoice, the customer sees the ₱50 as a separate adjustment and can follow it back to the original bill.
 
-This is a fictional scenario included in the local demo. It shows why the system stores the issued invoice, usage history, and adjustment decisions separately.
+### Usage history
+
+The workspace’s usage ledger shows accepted notification counts and the individual events behind them. The late delivery report is marked **Received late**, so a billing specialist can identify it while reviewing the event list.
+
+![Harborline Messaging usage history with a late delivery report marked in the event log](screenshots/usage-history.png)
+
+### Billing reconciliation
+
+On Amara’s invoice, the reconciliation panel compares the issued charges with the original usage ledger. It separates the **1,200 originally recorded notifications** from the **50 received late** and shows the **PHP 50.00** additional charge for review.
 
 ## The workspace and the customer portal
 
@@ -31,6 +43,14 @@ This is a fictional scenario included in the local demo. It shows why the system
 | Customer | Check the current bill estimate, explore how extra usage would affect it, enable allowance alerts, or compare two issued billing periods. |
 
 Access follows workspace membership. A person can own one business and work as billing staff for another. In the customer portal, an account sees invoices and subscriptions for its linked customer record.
+
+### Subscription management
+
+The subscription screen shows the current billing period and the plan’s included usage. Billing staff can review the usage behind a subscription and schedule plan changes or cancellations at the period boundary.
+
+![Subscription cards with billing dates and controls to change a plan or schedule cancellation](screenshots/subscription-management.png)
+
+### Customer invoice
 
 <img src="screenshots/paid-invoice-mobile.png" alt="Paid invoice shown in MeterFlow’s mobile customer view" width="320">
 
@@ -80,6 +100,10 @@ flowchart TD
 | Packaging and operations | Docker Compose, GitHub Actions, single-host HTTPS configuration, database backup and restore rehearsal |
 
 The CI workflow exercises the packaged backend, browser journeys, invoice and payment email delivery, and a restore into a disposable database. The browser checks cover cases such as a staff member opening an owner-only page and an owner trying to open a different workspace.
+
+## About this showcase
+
+This repository documents MeterFlow’s billing workflows, architecture, and local demo. To present the walkthrough, start with **Usage** in Harborline Messaging, then open **Invoices → Amara Valdez Studio → View billing breakdown**. That sequence shows how an event in the ledger becomes an adjustment a billing team can explain.
 
 ## Project status
 
